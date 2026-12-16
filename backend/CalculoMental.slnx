@@ -1,0 +1,16 @@
+﻿<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CalculoMental.Domain/CalculoMental.Domain.csproj" />
+    <Project Path="src/CalculoMental.Application/CalculoMental.Application.csproj" />
+    <Project Path="src/CalculoMental.Infrastructure/CalculoMental.Infrastructure.csproj" />
+    <Project Path="src/CalculoMental.Api/CalculoMental.Api.csproj" />
+    <Project Path="src/CalculoMental.Motor/CalculoMental.Motor.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CalculoMental.Domain.Tests/CalculoMental.Domain.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+</Solution>

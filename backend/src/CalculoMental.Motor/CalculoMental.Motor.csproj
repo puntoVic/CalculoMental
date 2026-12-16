@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Servicio interno y sin estado: solo depende del dominio (no hay infraestructura que inyectar). -->
+  <ItemGroup>
+    <ProjectReference Include="..\CalculoMental.Domain\CalculoMental.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+  </ItemGroup>
+</Project>

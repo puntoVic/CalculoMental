@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Núcleo de Clean Architecture: sin dependencias de NuGet ni de otros proyectos. -->
+</Project>

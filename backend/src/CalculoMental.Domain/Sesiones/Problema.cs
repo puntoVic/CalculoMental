@@ -1,0 +1,74 @@
+using System.Globalization;
+using CalculoMental.Domain.Comun;
+
+namespace CalculoMental.Domain.Sesiones;
+
+/// <summary>
+/// Problema generado en memoria por el motor. No existe un banco de problemas: un problema
+/// solo se guarda dentro del intento que lo respondió.
+/// Se modela con números y no con texto para que la PWA pueda dibujar ayudas visuales
+/// (marcos de 10, regletas) y para analizar en qué hechos numéricos falla el niño.
+/// </summary>
+public sealed record Problema
+{
+    public const int ValorMaximo = 100;
+
+    public Problema(int a, Operador operador, int b, Incognita incognita, NivelDificultad nivel)
+    {
+        ArgumentNullException.ThrowIfNull(nivel);
+
+        if (a is < 0 or > ValorMaximo || b is < 0 or > ValorMaximo)
+        {
+            throw new ExcepcionDeDominio($"Los términos deben estar entre 0 y {ValorMaximo}.");
+        }
+
+        if (!Enum.IsDefined(operador) || !Enum.IsDefined(incognita))
+        {
+            throw new ExcepcionDeDominio("Operador o incógnita no válidos.");
+        }
+
+        if (operador == Operador.Resta && b > a)
+        {
+            throw new ExcepcionDeDominio("En primaria las restas no dan resultados negativos.");
+        }
+
+        A = a;
+        Operador = operador;
+        B = b;
+        Incognita = incognita;
+        Nivel = nivel;
+    }
+
+    public int A { get; }
+
+    public Operador Operador { get; }
+
+    public int B { get; }
+
+    public Incognita Incognita { get; }
+
+    public NivelDificultad Nivel { get; }
+
+    public int Resultado => Operador == Operador.Suma ? A + B : A - B;
+
+    public int RespuestaCorrecta => Incognita switch
+    {
+        Incognita.PrimerTermino => A,
+        Incognita.SegundoTermino => B,
+        _ => Resultado,
+    };
+
+    /// <summary>Texto con la incógnita como "?", p. ej. "7 + ? = 10".</summary>
+    public string Enunciado =>
+        $"{Mostrar(A, Incognita.PrimerTermino)} {(Operador == Operador.Suma ? '+' : '-')} " +
+        $"{Mostrar(B, Incognita.SegundoTermino)} = {Mostrar(Resultado, Incognita.Resultado)}";
+
+    public static Problema Suma(int a, int b, NivelDificultad nivel, Incognita incognita = Incognita.Resultado) =>
+        new(a, Operador.Suma, b, incognita, nivel);
+
+    public static Problema Resta(int a, int b, NivelDificultad nivel, Incognita incognita = Incognita.Resultado) =>
+        new(a, Operador.Resta, b, incognita, nivel);
+
+    private string Mostrar(int valor, Incognita casilla) =>
+        casilla == Incognita ? "?" : valor.ToString(CultureInfo.InvariantCulture);
+}
