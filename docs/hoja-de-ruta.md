@@ -12,7 +12,7 @@ Documento vivo: se actualiza al cerrar cada iteración.
 
 ### 1. Ayudas visuales · *en curso*
 - Tras un fallo, la estrategia se ve dibujada con marcos de 10 (8 + 5 = 8 + 2 + 3).
-- El motor deja de repetir problemas entre un lote y el siguiente.
+- ✅ El motor deja de repetir problemas entre un lote y el siguiente.
 
 ### 2. Modo «Números fugaces» (sumas encadenadas) · *nueva propuesta*
 1. Antes de jugar se eligen **cuántos números** aparecerán y **cuánto dura** cada uno en pantalla.
@@ -42,5 +42,6 @@ Cosmos DB, los dos contenedores en Azure Container Apps y la PWA en Cloudflare P
 - Repaso de los cálculos que más le cuestan.
 
 ### 5. Más modos y panel para padres
+- Cinco dinámicas nuevas basadas en investigación: Puntos relámpago, La balanza, Duelo de cantidades, La máquina misteriosa y Carrera por la recta. Detalle y orden en [dinamicas.md](dinamicas.md).
 - Contrarreloj, parejas del 10 y elegir entre 3 respuestas.
 - Vista de evolución y de los cálculos en los que más falla.
