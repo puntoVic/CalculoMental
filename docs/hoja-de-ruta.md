@@ -10,9 +10,12 @@ Documento vivo: se actualiza al cerrar cada iteración.
 
 ## Siguiente, por orden
 
-### 1. Ayudas visuales · *en curso*
-- Tras un fallo, la estrategia se ve dibujada con marcos de 10 (8 + 5 = 8 + 2 + 3).
-- ✅ El motor deja de repetir problemas entre un lote y el siguiente.
+### 1. Ayudas visuales · ✅ *hecho*
+- Tras un fallo, la estrategia se ve dibujada con marcos de 10 y contada paso a paso:
+  pasar por la decena (8 + 5 = 8 + 2 + 3), casi dobles (7 + 6 = 6 + 6 + 1) y restas
+  tachando desde el final (14 − 6 = 14 − 4 − 2).
+- Tras un fallo la partida ya no avanza sola: espera a que el niño mire y pulse «Seguir».
+- El motor deja de repetir problemas entre un lote y el siguiente.
 
 ### 2. Modo «Números fugaces» (sumas encadenadas) · *nueva propuesta*
 1. Antes de jugar se eligen **cuántos números** aparecerán y **cuánto dura** cada uno en pantalla.
