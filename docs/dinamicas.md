@@ -155,7 +155,9 @@ Hoy el motor solo sabe generar un `Problema` (a ± b con una incógnita). La bal
 4. **La regla de oro no cambia:** el motor genera los ejercicios y la PWA solo dibuja y corrige. Los puntos del marco de 10 se generan en el motor con una semilla, para que sean reproducibles.
 5. **En la PWA,** cada dinámica es una pantalla propia que reutiliza el reductor de partida (cola, lotes, feedback y resumen con estrellas).
 
-Esto merece un **ADR 0002** cuando empecemos, porque cambia el contrato entre la PWA y el motor.
+> **Actualización:** con «Números fugaces» se decidió esperar. De momento cada dinámica tiene su
+> propio recurso en el motor (`POST /fugaces/partida`), y el contrato polimórfico se revisará al
+> añadir la tercera. Ver [ADR 0002](adr/0002-recurso-por-dinamica.md).
 
 ## Comparativa y orden recomendado
 

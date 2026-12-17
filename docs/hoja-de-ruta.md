@@ -7,6 +7,8 @@ Documento vivo: se actualiza al cerrar cada iteración.
 - **Backend .NET 10:** gateway YARP + Minimal APIs (`api`) y servicio interno `motor` ([ADR 0001](adr/0001-dos-contenedores.md)).
 - **Motor de problemas:** 6 retos × 5 niveles generados en memoria y dificultad adaptativa.
 - **PWA (React + Vite):** menú de retos, partida de 10 problemas y resultado con estrellas. El progreso se guarda en la tablet.
+- **Ayudas visuales** con marcos de 10 tras un fallo.
+- **Números fugaces:** primer modo de juego nuevo, con su propio recurso en el motor ([ADR 0002](adr/0002-recurso-por-dinamica.md)).
 
 ## Siguiente, por orden
 
@@ -17,24 +19,26 @@ Documento vivo: se actualiza al cerrar cada iteración.
 - Tras un fallo la partida ya no avanza sola: espera a que el niño mire y pulse «Seguir».
 - El motor deja de repetir problemas entre un lote y el siguiente.
 
-### 2. Modo «Números fugaces» (sumas encadenadas) · *nueva propuesta*
+### 2. Modo «Números fugaces» (sumas encadenadas) · ✅ *hecho*
 1. Antes de jugar se eligen **cuántos números** aparecerán y **cuánto dura** cada uno en pantalla.
 2. Los números aparecen uno tras otro en ventanas emergentes y cada una se desvanece en el tiempo elegido.
 3. El niño teclea la suma **antes de que desaparezca el último número**.
 
-Supuestos iniciales (pendientes de confirmar):
+Cómo quedó:
 
-| Decisión | Propuesta |
+| Decisión | Implementado |
 |---|---|
-| Números | De una cifra (1-9), nunca el mismo dos veces seguidas |
+| Números | De una cifra (1-9), nunca el mismo dos veces seguidas ni dos series iguales en una partida |
 | Cantidad | De 2 a 10 |
 | Duración de cada número | Tortuga 3 s · Conejo 2 s · Guepardo 1 s |
-| Aparición | Uno cada vez y en distinta posición; el siguiente sale cuando se apaga el anterior |
-| Teclado | Activo desde el primer número |
-| Si se acaba el tiempo | Se muestran todos los números y la suma correcta, sin castigo |
-| Partida | 5 rondas con estrellas al final |
-| Generación | En el motor, igual que el resto de retos (nunca en la PWA) |
-| Dificultad | La elige el jugador; más adelante el motor podrá sugerirla |
+| Aparición | Uno cada vez, en 6 huecos de la pantalla y nunca en el mismo que el anterior; cada uno de un color |
+| Ritmo | Lo marca la propia animación: si la tablet va lenta o la app pasa a segundo plano, la ronda espera en vez de correr sin que se vea |
+| Teclado | Activo desde el primer número; ✓ se activa cuando sale el último |
+| Si se acaba el tiempo | Si la suma ya estaba tecleada, cuenta como acierto. Si no, se muestran todos los números y la suma, sin castigo |
+| Partida | 5 rondas y estrellas al final, con las mismas reglas que los retos |
+| Generación | En el motor: `POST /fugaces/partida` devuelve las 5 rondas de una vez |
+| Dificultad | La elige el jugador y se recuerda la última elección. Más adelante el motor podrá sugerirla |
+| Accesibilidad | Con «reducir movimiento» se mantiene el desvanecimiento, que es el reloj, y se quita el cambio de tamaño |
 
 ### 3. Despliegue
 Cosmos DB, los dos contenedores en Azure Container Apps y la PWA en Cloudflare Pages, para jugar instalada en la tablet.
